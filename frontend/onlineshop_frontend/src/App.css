@@ -1,0 +1,38 @@
+*{
+  margin:0px;
+  padding:0px;
+}
+.app{
+  width:100vw;
+  height:100vh;
+  display:grid;
+  grid-template-rows:15vh 8vh 77vh;
+  
+}
+.app header{
+  display:flex;
+  justify-content: center;
+  text-align:center;
+  background-color:orange;
+  font-size:x-large;
+  color:white;
+}
+.app nav{
+  background-color: rgb(56, 51, 51);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:15px;
+}
+.app nav a{
+  text-decoration: none;
+  color:white;
+  font-size:x-large;
+  font-weight: bold;
+}
+.app main{
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

@@ -1,0 +1,116 @@
+
+/* PRODUCT DETAIL CSS */
+
+.product-detail {
+    width: 90%;
+    min-height: 70vh;
+    margin: 40px auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.prdimg {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prdimg img {
+    width: 100%;
+    max-width: 450px;
+    height: 400px;
+    object-fit: contain;
+}
+
+.prddesc {
+    width: 50%;
+    padding: 30px;
+}
+
+.prddesc h1 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.prddesc h2 {
+    font-size: 26px;
+    color: #e63946;
+    margin-bottom: 20px;
+}
+
+.prddesc p {
+    font-size: 17px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.quantity button {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    border: none;
+    background-color: #ddd;
+    border-radius: 5px;
+}
+
+.quantity button:hover {
+    background-color: #bbb;
+}
+
+.quantity input {
+    width: 60px;
+    height: 40px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.cart-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.cart-btn:hover {
+    background-color: #218838;
+}
+
+@media (max-width: 768px) {
+    .product-detail {
+        flex-direction: column;
+        width: 95%;
+        padding: 15px;
+    }
+
+    .prdimg,
+    .prddesc {
+        width: 100%;
+    }
+
+    .prdimg img {
+        height: 280px;
+    }
+
+    .prddesc {
+        padding: 15px;
+    }
+}

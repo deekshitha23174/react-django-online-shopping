@@ -1,0 +1,87 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block newcss %}
+<link rel="stylesheet" href="{% static 'css/checkoutv.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="checkout-container">
+
+    <h1>Checkout</h1>
+
+    <p class="checkout-subtitle">
+        Review your order before placing it
+    </p>
+
+    <div class="checkout-card">
+
+        <h2>Order Summary</h2>
+
+        {% for item in items %}
+
+        <div class="checkout-item">
+
+            <div class="product-info">
+
+                <h3>{{ item.product.proname }}</h3>
+
+                <p>
+                    Quantity: {{ item.quantity }}
+                </p>
+
+                <p>
+                    Price: ₹{{ item.product.price }}
+                </p>
+
+            </div>
+
+            <div class="product-total">
+
+                ₹{% widthratio item.product.price 1 item.quantity %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-checkout">
+            <h3>Your cart is empty!</h3>
+            <a href="{% url 'homeurl' %}" class="back-btn">
+                Continue Shopping
+            </a>
+        </div>
+
+        {% endfor %}
+
+        {% if items %}
+
+       <div class="checkout-footer">
+
+    <a href="{% url 'viewcart' %}" class="back-btn">
+        Back to Cart
+    </a>
+
+    {% if items %}
+    <form action="{% url 'confirmorder' %}" method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="confirm-btn">
+            Confirm Order
+        </button>
+
+    </form>
+    {% endif %}
+
+</div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

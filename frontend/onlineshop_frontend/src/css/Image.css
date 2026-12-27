@@ -1,0 +1,18 @@
+.image img{
+    width:20vw;
+    height: 30px;
+}
+.image{
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+}
+.image input[type=text]{
+    width:20vw;
+    height:6vh;
+    border:2px solid red;
+    font-size: x-large;
+}
+.image p{
+    font-size: x-large;
+}

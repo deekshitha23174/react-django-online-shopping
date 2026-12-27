@@ -1,0 +1,32 @@
+
+# Environment variables and secrets
+.env
+**/.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+env/
+.venv/
+
+# Django
+db.sqlite3
+**/db.sqlite3
+staticfiles/
+
+# React
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

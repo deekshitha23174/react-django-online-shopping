@@ -1,0 +1,11 @@
+.studentcard{
+    width:20vw;
+    height:30vh;
+    border:2px solid blue;
+    float:left;
+    margin:5px;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction:column;
+}

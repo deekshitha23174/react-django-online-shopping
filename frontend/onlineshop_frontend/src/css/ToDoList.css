@@ -1,0 +1,66 @@
+
+.todolist {
+    width: 100vw;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 30px;
+}
+
+.todolist input[type="text"] {
+    width: 30vw;
+    height: 8vh;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-size: large;
+    padding: 5px;
+}
+
+.todolist button {
+    width: 80px;
+    height: 40px;
+    background-color: blue;
+    font-size: large;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.todolist button:hover {
+    background-color: darkblue;
+}
+
+.todolist p {
+    font-size: x-large;
+    margin: 0;
+}
+
+.todolist .itementry {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.todolist .itemdisplay {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.todolist .itemdisplay div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+ 

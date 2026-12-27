@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block newcss %}
+<link rel="stylesheet" href="{% static 'css/detailv2.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="product-detail">
+
+    <!-- Product Image -->
+    <div class="prdimg">
+
+        {% if product.picture %}
+            <img src="{{ product.picture.url }}" alt="{{ product.proname }}">
+        {% else %}
+            <p>No Image Available</p>
+        {% endif %}
+
+    </div>
+
+    <!-- Product Description -->
+    <div class="prddesc">
+
+        <h1>{{ product.proname }}</h1>
+
+        <h2>₹ {{ product.price }}</h2>
+
+        <p>Available Stock: {{ product.stock }}</p>
+
+        
+<form action="{% url 'addcart' product.pk %}" method="POST">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="product_id" value="{{ product.pk }}">
+
+    <div class="quantity">
+
+        <button type="button" id="dec">-</button>
+
+        <input type="number"
+               name="qty"
+               value="1"
+               id="qty"
+               min="1"
+               max="{{ product.stock }}"
+               readonly>
+
+        <button type="button" id="inc">+</button>
+
+    </div>
+
+    <br>
+
+    <button type="submit" class="cart-btn">
+        Add Cart
+    </button>
+
+</form>
+
+
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/manageqty.js' %}"></script>
+{% endblock %}

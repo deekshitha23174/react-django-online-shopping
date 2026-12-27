@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block newcss %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="cart-container">
+
+    <h1>My Shopping Cart</h1>
+    <p class="cart-subtitle">Review your selected products</p>
+
+    <div class="cart-items">
+
+        {% for item in items %}
+
+        <div class="cart-card">
+
+            <div class="cart-product-details">
+
+                <h3>{{ item.product.proname }}</h3>
+
+                <p class="price">
+                    ₹{{ item.product.price }}
+                </p>
+
+                <p>Quantity: {{ item.quantity }}</p>
+
+                <p class="item-total">
+                    Total: ₹{% widthratio item.product.price 1 item.quantity %}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-cart">
+            <h2>Your cart is empty!</h2>
+            <p>Add some products to your cart.</p>
+            <a href="/" class="shop-btn">Continue Shopping</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+   {% if items %}
+<div class="cart-actions">
+
+    <a href="{% url 'homeurl' %}" class="continue-btn">
+        Continue Shopping
+    </a>
+
+    <a href="{% url 'checkout' %}" class="checkout-btn">
+        Proceed to Checkout
+    </a>
+
+</div>
+{% endif %}
+
+</div>
+
+{% endblock %}

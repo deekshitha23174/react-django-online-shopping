@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block newcss %}
+<link rel="stylesheet" href="{% static 'css/thankyou.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="thankyou-container">
+
+    <div class="thankyou-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Thank You for Shopping!</h1>
+
+        <h2>Your Order Has Been Confirmed!</h2>
+
+        <p>
+            Thank you for choosing our Online Shopping Cart.
+            We appreciate your purchase!
+        </p>
+
+        <p class="thankyou-message">
+            We hope you enjoy shopping with us.
+        </p>
+
+        <a href="{% url 'homeurl' %}" class="home-btn">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

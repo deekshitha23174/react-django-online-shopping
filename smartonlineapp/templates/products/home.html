@@ -1,0 +1,61 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block newcss %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="welcome">
+    <a href="{% url 'logouturl' %}">Logout</a>
+</div>
+
+<div class="heading">
+    <h1>Welcome to Online Shopping Cart</h1>
+    <h2>Available Products</h2>
+</div>
+<div>
+    {% if request.user.is_authenticated %}
+        <p>Hi {{ request.user.username }}!</p>
+    {% endif %}
+</div>
+<br>
+<br>
+
+<div class="products-container">
+
+    {% for prd in products %}
+
+        <div class="box">
+
+            {% if prd.picture %}
+                <a href="{% url 'detailurl' prd.pk %}">
+                    <img src="{{ prd.picture.url }}" alt="{{ prd.proname }}">
+                </a>
+            {% else %}
+                <p>No Image Available</p>
+            {% endif %}
+
+            <h3>{{ prd.proname }}</h3>
+
+            <p>Price: ₹{{ prd.price }}</p>
+
+            <p>Stock: {{ prd.stock }}</p>
+
+            <a href="{% url 'detailurl' prd.pk %}" class="view-btn">
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <h3>No products available!</h3>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

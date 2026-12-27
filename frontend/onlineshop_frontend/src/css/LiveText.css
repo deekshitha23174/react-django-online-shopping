@@ -1,0 +1,17 @@
+.livetext{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+.livetext input[type=text]{
+    width:50vw;
+    height:10vh;
+    border-radius: 10px;
+    border:2px solid blue;
+    font-size: x-large;
+}
+.livetext p{
+    font-size: x-large;
+    color:red;
+}

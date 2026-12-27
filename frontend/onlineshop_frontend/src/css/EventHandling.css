@@ -1,0 +1,19 @@
+.eventhandling{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap:10px;
+}
+.eventhandling button{
+    width:8vw;
+    height:4vh;
+    font-size:x-large;
+    color:white;
+    background-color:blue;
+}
+.eventhandling p{
+    font-size:x-large;
+    color:black;
+
+}

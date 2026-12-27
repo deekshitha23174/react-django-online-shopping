@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Shopping Cart</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <!-- Child Page CSS -->
+    {% block newcss %}
+    {% endblock %}
+</head>
+
+<body>
+
+    <!-- Main Content -->
+    {% block main %}
+    {% endblock %}
+
+    <!-- JavaScript -->
+    {% block javascript %}
+    {% endblock %}
+
+</body>
+</html>
